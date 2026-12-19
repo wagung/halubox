@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ -f /etc/sysconfig/halubox ]; then
+  # shellcheck disable=SC1091
+  source /etc/sysconfig/halubox
+elif [ -f /etc/default/halubox ]; then
+  # shellcheck disable=SC1091
+  source /etc/default/halubox
+fi
+
+APP_HOME="${KVM_APP_HOME:-/usr/share/halubox}"
+HOST="${KVM_WEB_HOST:-0.0.0.0}"
+PORT="${KVM_WEB_PORT:-8000}"
+export KVM_DATA_DIR="${KVM_DATA_DIR:-/var/lib/halubox}"
+export LIBVIRT_URI="${LIBVIRT_URI:-qemu:///system}"
+export PYTHONPATH="${APP_HOME}${PYTHONPATH:+:$PYTHONPATH}"
+
+PYTHON_BIN="python3"
+if [ -x "${APP_HOME}/.venv/bin/python3" ]; then
+  PYTHON_BIN="${APP_HOME}/.venv/bin/python3"
+fi
+
+exec "$PYTHON_BIN" -m uvicorn backend.main:app --host "$HOST" --port "$PORT"

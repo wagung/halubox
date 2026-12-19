@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HaluBox — Simple KVM Web-Based Manager</title>
+  <link rel="icon" type="image/png" href="/static/img/halubox-icon.png" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <!-- Login Overlay -->
+  <div class="login-overlay hidden" id="login-overlay">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="/static/img/halubox-logo.png" alt="HaluBox KVM Manager" class="login-logo-img" />
+        <div class="brand-sub" style="margin-top:6px;">Simple KVM Web-Based Manager</div>
+      </div>
+      <form id="form-login">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label>Username</label>
+          <input type="text" name="username" required autocomplete="username" placeholder="admin" value="admin" />
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label>Password</label>
+          <input type="password" name="password" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <div class="small muted" id="login-error" style="color:#f87171;margin-bottom:10px;min-height:18px;"></div>
+        <button type="submit" class="btn btn-primary btn-block" id="btn-login-submit">Masuk ke Dashboard</button>
+      </form>
+      <div class="small muted" style="margin-top:14px;text-align:center;">
+        Akun default awal: <span class="mono">admin</span> / <span class="mono">admin123</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="/static/img/halubox-icon.png" alt="HaluBox" class="brand-logo-img" />
+        <div>
+          <div class="brand-title">HaluBox</div>
+          <div class="brand-sub" id="sidebar-mode">Simple KVM Web-Based Manager</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block create-vm-btn" id="btn-open-create-vm">
+        <span>+</span> Buat VM Baru
+      </button>
+      <button class="btn btn-ghost btn-block" id="btn-open-import-ova" style="margin-top:-6px;">
+        <span>📦</span> Import VM (.ova)
+      </button>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span> Dashboard Host
+        </button>
+        <button class="nav-item" data-view="vms">
+          <span class="nav-icon">🖥️</span> Virtual Machines
+          <span class="badge badge-muted" id="nav-vm-count">0</span>
+        </button>
+        <button class="nav-item" data-view="storage">
+          <span class="nav-icon">💾</span> Storage Pools
+        </button>
+        <button class="nav-item" data-view="networks">
+          <span class="nav-icon">🌐</span> Virtual Networks
+        </button>
+        <button class="nav-item" data-view="cluster">
+          <span class="nav-icon">🕸️</span> Cluster
+        </button>
+        <button class="nav-item hidden" data-view="users" id="nav-users-btn">
+          <span class="nav-icon">👥</span> Manajemen User
+        </button>
+        <button class="nav-item" data-view="about">
+          <span class="nav-icon">ℹ️</span> Tentang HaluBox
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">DAFTAR VM</div>
+        <div class="sidebar-vm-list" id="sidebar-vm-list">
+          <div class="muted small">Memuat VM...</div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="host-mini" id="sidebar-host-mini">
+          <div class="small muted">Host CPU / RAM</div>
+          <div class="mini-metric">
+            <span>CPU</span>
+            <span id="mini-cpu-pct">0%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="mini-cpu-bar" style="width:0%"></div></div>
+          <div class="mini-metric" style="margin-top:6px;">
+            <span>RAM</span>
+            <span id="mini-ram-pct">0%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill ram" id="mini-ram-bar" style="width:0%"></div></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="page-title">Dashboard Host</h1>
+          <span class="mode-pill" id="host-mode-pill">Menghubungkan...</span>
+        </div>
+        <div class="topbar-right">
+          <span class="user-chip" id="topbar-user-chip">👤 -</span>
+          <button class="btn btn-ghost btn-sm" id="btn-open-chgpass" title="Ubah password">🔑 Password</button>
+          <button class="btn btn-ghost btn-sm" id="btn-refresh-all" title="Muat ulang data">↻ Refresh</button>
+          <button class="btn btn-danger btn-sm" id="btn-logout" title="Keluar">Keluar</button>
+        </div>
+      </header>
+
+      <div class="content" id="main-content">
+        <div class="loading-box">Memuat data KVM...</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: Buat VM Baru -->
+  <div class="modal-backdrop hidden" id="modal-create-vm">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Buat Virtual Machine Baru</h2>
+        <button class="btn-icon" id="btn-close-create-vm">✕</button>
+      </div>
+      <form id="form-create-vm" class="modal-body">
+        <div class="form-grid">
+          <div class="form-group span-2">
+            <label>Profil OS / Preset Optimasi</label>
+            <select name="os_type" id="create-vm-os-type">
+              <option value="linux" selected>🐧 Linux (Ubuntu / Debian / Rocky / Alpine)</option>
+              <option value="windows11">🪟 Windows 11 (UEFI + Secure Boot + TPM 2.0 + Hyper-V + QXL)</option>
+              <option value="windows10">🪟 Windows 10 / Windows Server (UEFI + Hyper-V + QXL)</option>
+              <option value="osx_x86">🍎 OS X / macOS x86_64 (QEMU TCG — Tanpa KVM)</option>
+              <option value="osx_arm">🍎 OS X / macOS ARM64 (QEMU TCG — Tanpa KVM)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Akselerasi &amp; Arsitektur</label>
+            <div class="inline-2">
+              <select name="domain_type" id="create-vm-domain-type">
+                <option value="kvm" selected>KVM (Hardware)</option>
+                <option value="qemu">QEMU TCG (Tanpa KVM)</option>
+              </select>
+              <select name="arch" id="create-vm-arch">
+                <option value="x86_64" selected>x86_64 (Intel/AMD)</option>
+                <option value="aarch64">ARM64 (aarch64)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Nama VM *</label>
+            <input type="text" name="name" required pattern="[a-zA-Z0-9][a-zA-Z0-9._ -]*" placeholder="contoh: Windows 10 LTC" />
+          </div>
+          <div class="form-group span-2">
+            <label>Deskripsi / OS</label>
+            <input type="text" name="os_hint" id="create-vm-os-hint" value="Ubuntu 24.04 LTS" placeholder="OS X / Windows 11 / Ubuntu" />
+          </div>
+
+          <div class="form-group">
+            <label>vCPU (Core)</label>
+            <input type="number" name="vcpus" id="create-vm-vcpus" min="1" max="128" value="2" required />
+          </div>
+          <div class="form-group">
+            <label>Memori RAM (MiB)</label>
+            <input type="number" name="memory_mb" id="create-vm-ram" min="256" max="524288" step="256" value="2048" required />
+          </div>
+
+          <div class="form-group">
+            <label>Mode CPU</label>
+            <select name="cpu_mode">
+              <option value="host-passthrough" selected>host-passthrough (Performa Maksimal)</option>
+              <option value="host-model">host-model</option>
+              <option value="custom">custom (qemu64)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Firmware &amp; Display Video</label>
+            <div class="inline-2">
+              <select name="firmware" id="create-vm-firmware">
+                <option value="bios" selected>Legacy BIOS</option>
+                <option value="uefi">UEFI (OVMF)</option>
+              </select>
+              <select name="video_model" id="create-vm-video">
+                <option value="virtio" selected>virtio (Linux)</option>
+                <option value="qxl">qxl (Optimal Windows)</option>
+                <option value="vga">vga (OS X x86 / Kompatibel)</option>
+                <option value="ramfb">ramfb (ARM64 UEFI)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Storage Pool</label>
+            <select name="storage_pool" id="create-vm-pool"></select>
+          </div>
+          <div class="form-group">
+            <label>Ukuran Disk (GB)</label>
+            <input type="number" name="disk_size_gb" id="create-vm-disk" min="1" max="16384" step="1" value="20" required />
+          </div>
+
+          <div class="form-group">
+            <label>Format &amp; Bus Disk</label>
+            <div class="inline-2">
+              <select name="disk_format">
+                <option value="qcow2" selected>qcow2</option>
+                <option value="raw">raw</option>
+              </select>
+              <select name="disk_bus" id="create-vm-disk-bus">
+                <option value="virtio" selected>virtio (Cepat)</option>
+                <option value="sata">sata (Tanpa driver Win)</option>
+                <option value="scsi">scsi</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Model NIC</label>
+            <select name="nic_model" id="create-vm-nic-model">
+              <option value="virtio" selected>virtio (Tercepat)</option>
+              <option value="e1000-82545em">e1000-82545em (Optimal OS X x86)</option>
+              <option value="vmxnet3">vmxnet3 (OS X / VMware)</option>
+              <option value="e1000e">e1000e (Windows / ARM64)</option>
+              <option value="e1000">e1000 (Intel)</option>
+              <option value="rtl8139">rtl8139</option>
+            </select>
+          </div>
+
+          <div class="form-group span-2">
+            <label>File ISO Installer OS (Opsional)</label>
+            <input type="text" name="iso_path" list="iso-list" placeholder="/var/lib/libvirt/iso/Win11_24H2_English_x64.iso" />
+            <datalist id="iso-list"></datalist>
+          </div>
+
+          <div class="form-group span-2">
+            <label>ISO Driver VirtIO Windows — CD-ROM ke-2 (Opsional, misal virtio-win.iso)</label>
+            <input type="text" name="virtio_iso_path" list="iso-list" placeholder="/var/lib/libvirt/iso/virtio-win.iso" />
+          </div>
+
+          <div class="form-group span-2">
+            <label>Image Bootloader OpenCore / Firmware OS X (Opsional, misal OpenCore.qcow2 / .img)</label>
+            <input type="text" name="opencore_image_path" list="iso-list" placeholder="/var/lib/libvirt/images/OpenCore.qcow2" />
+          </div>
+
+          <div class="form-group span-2">
+            <label>Tipe &amp; Sumber Jaringan</label>
+            <div class="inline-2">
+              <select name="network_type" id="create-vm-net-type">
+                <option value="network" selected>Virtual Network</option>
+                <option value="bridge">Host Bridge</option>
+              </select>
+              <input type="text" name="network_source" id="create-vm-net-source" value="default" list="net-list" required />
+              <datalist id="net-list"></datalist>
+            </div>
+          </div>
+        </div>
+
+        <div class="checkbox-row">
+          <label class="checkbox-label">
+            <input type="checkbox" name="enable_hyperv" id="create-vm-hyperv" /> Hyper-V Enlightenments &amp; Localtime Clock (Windows)
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="enable_tpm" id="create-vm-tpm" /> TPM 2.0 (Wajib Windows 11)
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="secure_boot" id="create-vm-secboot" /> Secure Boot (UEFI)
+          </label>
+        </div>
+
+        <div class="checkbox-row">
+          <label class="checkbox-label">
+            <input type="checkbox" name="start_after_create" checked /> Langsung nyalakan VM setelah dibuat
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="autostart" /> Autostart saat host menyala
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="btn-cancel-create-vm">Batal</button>
+          <button type="submit" class="btn btn-primary">Buat Virtual Machine</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Import VM (.ova) -->
+  <div class="modal-backdrop hidden" id="modal-import-ova">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>📦 Import Virtual Machine (.ova)</h2>
+        <button class="btn-icon" id="btn-close-import-ova">✕</button>
+      </div>
+      <form id="form-import-ova" class="modal-body">
+        <div class="small muted" style="margin-bottom:12px;">
+          Mengekstrak arsip <code>.ova</code> (VirtualBox / VMware), membaca konfigurasi <code>.ovf</code>, dan otomatis mengonversi disk (<code>.vmdk</code>/<code>.vhd</code>) ke format <code>qcow2</code> untuk KVM.
+        </div>
+        <div class="form-grid">
+          <div class="form-group span-2">
+            <label>Upload File .ova dari Browser</label>
+            <input type="file" name="file" id="import-ova-file" accept=".ova" />
+          </div>
+          <div class="form-group span-2">
+            <label>Atau Path File .ova di Server (untuk file besar)</label>
+            <input type="text" name="ova_path" id="import-ova-path" placeholder="/var/lib/libvirt/images/appliance.ova" />
+          </div>
+
+          <div class="form-group">
+            <label>Nama VM (Kosongkan = otomatis dari OVF)</label>
+            <input type="text" name="name" placeholder="misal: Kali Linux OVA" />
+          </div>
+          <div class="form-group">
+            <label>Target Storage Pool</label>
+            <select name="storage_pool" id="import-ova-pool"></select>
+          </div>
+
+          <div class="form-group">
+            <label>Profil OS &amp; Firmware</label>
+            <div class="inline-2">
+              <select name="os_type">
+                <option value="linux" selected>Linux / Appliance</option>
+                <option value="windows10">Windows 10 / Server</option>
+                <option value="windows11">Windows 11 (TPM 2.0)</option>
+              </select>
+              <select name="firmware">
+                <option value="bios" selected>Legacy BIOS</option>
+                <option value="uefi">UEFI (OVMF)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Bus Disk &amp; Model NIC</label>
+            <div class="inline-2">
+              <select name="disk_bus">
+                <option value="sata" selected>sata (Kompatibel OVA)</option>
+                <option value="virtio">virtio</option>
+                <option value="scsi">scsi</option>
+              </select>
+              <select name="nic_model">
+                <option value="e1000e" selected>e1000e (Kompatibel)</option>
+                <option value="virtio">virtio</option>
+                <option value="e1000">e1000</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Override vCPU (Kosong = dari OVF)</label>
+            <input type="number" name="vcpus" min="1" max="128" placeholder="Otomatis dari OVF" />
+          </div>
+          <div class="form-group">
+            <label>Override RAM MiB (Kosong = dari OVF)</label>
+            <input type="number" name="memory_mb" min="256" max="524288" step="256" placeholder="Otomatis dari OVF" />
+          </div>
+
+          <div class="form-group span-2">
+            <label>Tipe &amp; Sumber Jaringan</label>
+            <div class="inline-2">
+              <select name="network_type">
+                <option value="network" selected>Virtual Network</option>
+                <option value="bridge">Host Bridge</option>
+              </select>
+              <input type="text" name="network_source" value="default" list="net-list" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="checkbox-row">
+          <label class="checkbox-label">
+            <input type="checkbox" name="start_after_import" /> Langsung nyalakan VM setelah selesai import
+          </label>
+        </div>
+
+        <div id="ova-progress-wrap" class="hidden" style="margin-top:14px;">
+          <div class="mini-metric">
+            <span id="ova-progress-text">Mengunggah file .ova...</span>
+            <span id="ova-progress-pct">0%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="ova-progress-bar" style="width:0%"></div></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="btn-cancel-import-ova">Batal</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-import-ova">Mulai Import OVA</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Ubah Password -->
+  <div class="modal-backdrop hidden" id="modal-change-password">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-header">
+        <h2>Ubah Password Akun</h2>
+        <button class="btn-icon" id="btn-close-chgpass">✕</button>
+      </div>
+      <form id="form-change-password" class="modal-body">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label>Password Lama</label>
+          <input type="password" name="old_password" required />
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label>Password Baru (min. 6 karakter)</label>
+          <input type="password" name="new_password" required minlength="6" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="btn-cancel-chgpass">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

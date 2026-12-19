@@ -1,0 +1,19 @@
+# Konfigurasi default untuk layanan HaluBox (Simple KVM Web-Based Manager)
+# Setelah mengubah file ini, restart layanan:
+#   sudo systemctl restart halubox
+
+# Alamat bind dan port HTTP/WebSocket
+KVM_WEB_HOST=0.0.0.0
+KVM_WEB_PORT=8000
+
+# URI libvirt KVM
+LIBVIRT_URI=qemu:///system
+
+# Direktori penyimpanan data akun (users.json) dan secret JWT
+KVM_DATA_DIR=/var/lib/halubox
+
+# Masa berlaku token JWT dalam detik (default: 43200 = 12 jam)
+KVM_JWT_TTL=43200
+
+# Opsional: set 1 untuk memaksa Demo Mode tanpa libvirt
+# KVM_DEMO_MODE=0

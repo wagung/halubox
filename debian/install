@@ -1,0 +1,4 @@
+backend usr/share/halubox
+static usr/share/halubox
+bin/halubox usr/bin
+packaging/halubox.default etc/default

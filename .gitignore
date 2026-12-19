@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Runtime & local secrets (JANGAN commit ke GitHub!)
+data/
+*.jwt_secret
+users.json
+cluster.json
+
+# Debian & RPM build artifacts
+*.deb
+*.rpm
+*.sha256
+dist-rpm/
+*.orig.tar.gz
+*.orig.tar.xz
+*.debian.tar.xz
+*.dsc
+*.changes
+*.build
+*.buildinfo
+*.upload
+debian/halubox/
+debian/.debhelper/
+debian/files
+debian/*.substvars
+debian/*.log
+
+# Vendored offline noVNC (diunduh saat install atau disediakan paket apt novnc)
+static/vendor/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

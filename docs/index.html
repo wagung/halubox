@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HaluBox — Simple KVM Web-Based Manager</title>
+  <meta name="description" content="HaluBox adalah Simple KVM Web-Based Manager untuk mengelola mesin virtual Linux, Windows 11, dan OS X langsung dari browser dengan mudah." />
+  <link rel="icon" type="image/png" href="img/halubox-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="nav-brand">
+        <img src="img/halubox-icon.png" alt="HaluBox Icon" class="nav-icon" />
+        <span>HaluBox</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#tentang">Tentang</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#perbandingan">Perbandingan</a>
+        <a href="#instalasi">Instalasi</a>
+      </nav>
+      <a href="#instalasi" class="btn btn-primary btn-sm">Mulai Pakai</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="pill">Open Source • MIT License • Ubuntu / Debian</span>
+        <img src="img/halubox-logo.png" alt="HaluBox KVM Manager" class="hero-logo" />
+        <h1>Simple KVM Web-Based Manager</h1>
+        <p class="lead">
+          Kelola banyak <strong>"komputer virtual"</strong> di dalam satu server Linux—cukup lewat browser,
+          tanpa ribet mengetik perintah terminal dan tanpa perlu menginstall ulang sistem operasi Anda.
+        </p>
+        <div class="hero-actions">
+          <a href="#instalasi" class="btn btn-primary">Cara Install (.deb)</a>
+          <a href="#perbandingan" class="btn btn-ghost">Bandingkan dengan Proxmox &amp; ESXi</a>
+        </div>
+        <div class="hero-badges">
+          <span>✓ Web Console (noVNC &amp; Serial)</span>
+          <span>✓ Preset Windows 11 &amp; OS X</span>
+          <span>✓ Import .ova</span>
+        </div>
+      </div>
+
+      <!-- Visual Mockup Preview -->
+      <div class="hero-visual">
+        <div class="mock-window">
+          <div class="mock-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="mock-url">http://server-anda:8000</span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-stats">
+              <div class="mock-stat">
+                <span class="label">Host CPU</span>
+                <strong>18.4%</strong>
+                <div class="bar"><span style="width:28%"></span></div>
+              </div>
+              <div class="mock-stat">
+                <span class="label">Memori RAM</span>
+                <strong>6.2 / 32 GiB</strong>
+                <div class="bar purple"><span style="width:22%"></span></div>
+              </div>
+              <div class="mock-stat">
+                <span class="label">Mesin Virtual</span>
+                <strong>3 Aktif</strong>
+                <div class="bar green"><span style="width:75%"></span></div>
+              </div>
+            </div>
+            <div class="mock-vm-list">
+              <div class="mock-vm">
+                <div>
+                  <span class="status-dot on"></span>
+                  <strong>Ubuntu 24.04 Server</strong>
+                  <small>4 vCPU • 4 GiB RAM • KVM</small>
+                </div>
+                <span class="tag">Console VNC</span>
+              </div>
+              <div class="mock-vm">
+                <div>
+                  <span class="status-dot on"></span>
+                  <strong>Windows 11 Pro</strong>
+                  <small>4 vCPU • 8 GiB RAM • UEFI + TPM 2.0</small>
+                </div>
+                <span class="tag">Hyper-V</span>
+              </div>
+              <div class="mock-vm">
+                <div>
+                  <span class="status-dot on"></span>
+                  <strong>OS X x86_64 Lab</strong>
+                  <small>4 vCPU • 4 GiB RAM • QEMU TCG</small>
+                </div>
+                <span class="tag purple">Tanpa KVM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang Section -->
+  <section id="tentang" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">KENALAN DENGAN HALUBOX</span>
+        <h2>Apa itu HaluBox?</h2>
+        <p>
+          Bayangkan Anda memiliki satu komputer atau server Linux, tetapi ingin menjalankan beberapa sistem operasi
+          sekaligus di dalamnya—misalnya <strong>Ubuntu</strong> untuk server web, <strong>Windows 11</strong> untuk
+          aplikasi kerja, atau <strong>OS X / Linux ARM</strong> untuk uji coba—tanpa harus membeli banyak komputer.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="icon-box">⚡</div>
+          <h3>Tanpa Install Ulang OS</h3>
+          <p>
+            Berbeda dari platform yang memaksa menghapus OS lama, HaluBox cukup dipasang sebagai aplikasi biasa
+            (paket <code>.deb</code>) di atas Ubuntu atau Debian yang sudah berjalan.
+          </p>
+        </div>
+        <div class="pillar-card">
+          <div class="icon-box">🖥️</div>
+          <h3>Semua Lewat Browser</h3>
+          <p>
+            Mulai dari membuat VM, menyalakan, mengatur hardware, hingga melihat layar desktop mesin virtual—semuanya
+            dilakukan dari satu tab browser yang bersih dan responsif.
+          </p>
+        </div>
+        <div class="pillar-card">
+          <div class="icon-box">🪶</div>
+          <h3>Ringan &amp; 100% Gratis</h3>
+          <p>
+            Dirancang agar tetap kencang di Mini PC, laptop bekas, maupun server dedicated, dengan lisensi open-source
+            MIT tanpa biaya langganan tersembunyi.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fitur Utama Section -->
+  <section id="fitur" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FITUR LENGKAP</span>
+        <h2>Segala yang Anda Butuhkan dalam Satu Dashboard</h2>
+        <p>Didesain agar mudah dipahami pemula, namun tetap lengkap untuk kebutuhan homelab dan administrator server.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feat-icon">🖥️</div>
+          <h3>Web Console Terintegrasi</h3>
+          <p>
+            Akses layar grafis (<strong>noVNC</strong>) maupun terminal teks (<strong>Serial TTY</strong>) langsung di
+            browser—dilengkapi <em>Ctrl+Alt+Del</em>, Fullscreen, dan Screenshot tanpa daemon terpisah.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feat-icon">⚙️</div>
+          <h3>Kontrol CPU, RAM, Disk &amp; Jaringan</h3>
+          <p>
+            Atur jumlah vCPU, topologi prosesor, alokasi memori, tambah/perbesar disk (<code>qcow2</code>/<code>raw</code>),
+            pasang ISO, hingga kelola Virtual Network &amp; Bridge secara visual.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feat-icon">🪟</div>
+          <h3>Preset 1-Klik Windows 11 &amp; OS X</h3>
+          <p>
+            Optimasi otomatis <strong>Windows 10/11</strong> (Hyper-V, UEFI, Secure Boot, TPM 2.0, Dual CD-ROM VirtIO)
+            serta dukungan <strong>OS X x86_64 &amp; ARM64</strong> via emulasi QEMU tanpa KVM.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feat-icon">📦</div>
+          <h3>Import File .ova Otomatis</h3>
+          <p>
+            Pindahkan mesin virtual lama dari VirtualBox atau VMware dengan mudah. Unggah file <code>.ova</code> atau
+            pilih dari server, lalu disk otomatis dikonversi ke <code>qcow2</code>.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feat-icon">📸</div>
+          <h3>Snapshot (Mesin Waktu VM)</h3>
+          <p>
+            Simpan titik aman sebelum melakukan update atau eksperimen. Jika terjadi error, kembalikan
+            (<em>revert</em>) kondisi mesin virtual dalam hitungan detik.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feat-icon">⬆️</div>
+          <h3>Upload ISO Langsung dari Browser</h3>
+          <p>
+            Unggah file installer <code>.iso</code> langsung ke Storage Pool pilihan dengan teknologi
+            <em>streaming chunked upload</em> dan progress bar <em>real-time</em>.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feat-icon">🔐</div>
+          <h3>Login JWT &amp; Manajemen User</h3>
+          <p>
+            Dilengkapi autentikasi token <strong>JWT</strong> untuk REST API dan WebSocket Console, dengan pembagian
+            hak akses <strong>Admin</strong>, <strong>Operator</strong>, dan <strong>Viewer</strong>.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feat-icon">🧩</div>
+          <h3>Paket Debian (.deb) &amp; Launchpad Ready</h3>
+          <p>
+            Terintegrasi penuh dengan <code>systemd</code> dan paket <code>novnc</code> bawaan Ubuntu/Debian sehingga
+            tetap bisa dipakai 100% offline di jaringan lokal (LAN).
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Perbandingan Section -->
+  <section id="perbandingan" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">PERBANDINGAN PLATFORM</span>
+        <h2>HaluBox vs Proxmox VE vs VMware ESXi</h2>
+        <p>
+          Jika VMware ESXi ibarat <em>gedung perkantoran korporat</em> dan Proxmox VE ibarat <em>kompleks server
+          lengkap</em>, maka HaluBox adalah <em>ruang kerja modern yang ringkas, cepat, dan langsung siap pakai</em>.
+        </p>
+      </div>
+
+      <div class="table-card">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Aspek</th>
+              <th class="col-highlight">HaluBox</th>
+              <th>Proxmox VE</th>
+              <th>VMware ESXi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cara Instalasi</strong></td>
+              <td class="col-highlight"><strong>Ringan</strong> — install sebagai aplikasi <code>.deb</code> di atas Ubuntu/Debian yang sudah ada</td>
+              <td>Umumnya diinstall sebagai OS server tersendiri (menghapus OS lama)</td>
+              <td>Wajib diinstall sebagai OS bare-metal tersendiri</td>
+            </tr>
+            <tr>
+              <td><strong>Kemudahan untuk Pemula</strong></td>
+              <td class="col-highlight"><strong>Sangat ramah</strong> — antarmuka ringkas, fokus ke kebutuhan inti sehari-hari</td>
+              <td>Menengah — menu sangat banyak (cluster, Ceph, SDN, HA, dll.)</td>
+              <td>Menengah–Tinggi — standar enterprise dengan konfigurasi kompleks</td>
+            </tr>
+            <tr>
+              <td><strong>Kebutuhan Hardware</strong></td>
+              <td class="col-highlight"><strong>Sangat ringan</strong> — nyaman di Mini PC, laptop bekas, maupun server</td>
+              <td>Sedang — optimal di server dedicated</td>
+              <td>Tinggi &amp; selektif terhadap driver hardware</td>
+            </tr>
+            <tr>
+              <td><strong>Biaya &amp; Lisensi</strong></td>
+              <td class="col-highlight"><strong>100% Gratis &amp; Open Source (MIT)</strong></td>
+              <td>Gratis (dengan pengingat langganan enterprise)</td>
+              <td>Berbayar / lisensi komersial</td>
+            </tr>
+            <tr>
+              <td><strong>Emulasi Tanpa KVM (ARM / OS X)</strong></td>
+              <td class="col-highlight"><strong>Built-in</strong> (QEMU TCG untuk x86_64 &amp; ARM64)</td>
+              <td>Fokus utama KVM x86 &amp; kontainer LXC</td>
+              <td>Khusus x86 enterprise</td>
+            </tr>
+            <tr>
+              <td><strong>Paling Cocok Untuk</strong></td>
+              <td class="col-highlight"><strong>Individu, pelajar, developer, homelab, &amp; server kecil–menengah</strong></td>
+              <td>Admin server &amp; cluster menengah–besar</td>
+              <td>Data center &amp; perusahaan enterprise</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instalasi Section -->
+  <section id="instalasi" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">MULAI DALAM 1 MENIT</span>
+        <h2>Cara Memasang HaluBox di Ubuntu / Debian</h2>
+        <p>Cukup install paket Debian, lalu buka browser ke port <code>8000</code>.</p>
+      </div>
+
+      <div class="install-grid">
+        <div class="code-card">
+          <div class="code-head">
+            <span>1. Install Paket Debian (.deb)</span>
+            <button class="copy-btn" data-copy="sudo apt update && sudo apt install -y ./halubox_1.1.0-1_all.deb">Salin</button>
+          </div>
+          <pre><code>sudo apt update
+sudo apt install -y ./halubox_1.1.0-1_all.deb</code></pre>
+        </div>
+
+        <div class="code-card">
+          <div class="code-head">
+            <span>2. Opsional: Dukungan Windows 11 &amp; OS X ARM/x86</span>
+            <button class="copy-btn" data-copy="sudo apt install -y qemu-kvm ovmf swtpm swtpm-tools qemu-system-arm qemu-efi-aarch64">Salin</button>
+          </div>
+          <pre><code>sudo apt install -y qemu-kvm ovmf swtpm swtpm-tools \
+  qemu-system-arm qemu-efi-aarch64</code></pre>
+        </div>
+      </div>
+
+      <div class="access-note">
+        Setelah terpasang, buka browser ke <code>http://&lt;IP-SERVER-ANDA&gt;:8000</code> dan login menggunakan akun
+        awal <code>admin</code> / <code>admin123</code> (segera ubah password setelah masuk).
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="img/halubox-icon.png" alt="HaluBox" class="nav-icon" />
+        <div>
+          <strong>HaluBox</strong>
+          <div class="muted small">Simple KVM Web-Based Manager • Lisensi MIT</div>
+        </div>
+      </div>
+      <div class="muted small" style="text-align:right;">
+        <div>Website: <a href="https://planetkode.com" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;text-decoration:none;">planetkode.com</a> • Email: <a href="mailto:wagungs@gmail.com" style="color:#93c5fd;text-decoration:none;">wagungs@gmail.com</a></div>
+        <div>Dibangun dengan FastAPI, libvirt, QEMU/KVM, dan noVNC.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          const old = btn.textContent;
+          btn.textContent = "Tersalin ✓";
+          setTimeout(() => (btn.textContent = old), 1800);
+        } catch {
+          btn.textContent = "Gagal";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

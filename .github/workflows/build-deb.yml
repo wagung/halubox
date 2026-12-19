@@ -1,0 +1,92 @@
+name: Build HaluBox Packages (.deb & .rpm)
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  build-deb:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Python syntax
+        run: |
+          python3 -m py_compile backend/*.py
+
+      - name: Install Debian build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential debhelper devscripts lintian
+
+      - name: Build binary .deb package
+        run: |
+          chmod +x debian/rules bin/halubox debian/postinst debian/prerm debian/postrm
+          dpkg-buildpackage -us -uc -b
+          ls -lh ../halubox_*.deb
+          cd .. && sha256sum halubox_*.deb > halubox_all.deb.sha256
+
+      - name: Run lintian check
+        run: |
+          lintian ../halubox_*.deb || true
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: halubox-deb
+          path: |
+            ../halubox_*.deb
+            ../halubox_all.deb.sha256
+
+  build-rpm:
+    runs-on: ubuntu-24.04
+    container:
+      image: rockylinux:9
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install RPM build tools
+        run: |
+          dnf install -y rpm-build rpmdevtools tar systemd-rpm-macros
+
+      - name: Build binary & source .rpm packages
+        run: |
+          chmod +x build-rpm.sh bin/halubox
+          ./build-rpm.sh
+          mkdir -p dist-rpm
+          cp ~/rpmbuild/RPMS/noarch/halubox-*.rpm dist-rpm/
+          cp ~/rpmbuild/SRPMS/halubox-*.src.rpm dist-rpm/
+          cd dist-rpm && sha256sum halubox-*.rpm > halubox_el9.rpm.sha256
+
+      - name: Upload .rpm artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: halubox-rpm
+          path: dist-rpm/*
+
+  release:
+    needs: [ build-deb, build-rpm ]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-files
+          merge-multiple: true
+
+      - name: Publish GitHub Release on tag
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release-files/*

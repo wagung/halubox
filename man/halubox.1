@@ -1,0 +1,24 @@
+.TH HALUBOX 1 "November 2026" "halubox 1.1.0" "System Administration"
+.SH NAME
+halubox \- Simple KVM Web-Based Manager
+.SH SYNOPSIS
+.B halubox
+.SH DESCRIPTION
+.B halubox
+(HaluBox) is a Simple KVM Web-Based Manager for KVM/QEMU hypervisors via
+libvirt. It provides VM lifecycle management, embedded VNC (noVNC) and
+Serial web consoles, CPU/memory/storage/network configuration, Windows KVM
+optimizations, OS X x86/ARM QEMU TCG support, VM snapshots, browser ISO
+upload, and JWT user management.
+.SH FILES
+.TP
+.I /etc/default/halubox
+Environment configuration file (host, port, libvirt URI, JWT TTL, data directory).
+.TP
+.I /var/lib/halubox
+Persistent storage for user accounts (users.json) and JWT signing secret.
+.TP
+.I /lib/systemd/system/halubox.service
+Systemd service unit.
+.SH AUTHOR
+HaluBox Maintainers

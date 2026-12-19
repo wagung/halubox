@@ -1,0 +1,16 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	# Pure Python + static web assets; no compile step required.
+
+override_dh_auto_test:
+	# Skip runtime tests during offline Launchpad sbuild.
+
+override_dh_install:
+	dh_install
+	chmod 0755 debian/halubox/usr/bin/halubox
+	mv debian/halubox/etc/default/halubox.default \
+	   debian/halubox/etc/default/halubox

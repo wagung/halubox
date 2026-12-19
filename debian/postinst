@@ -1,0 +1,19 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+  configure)
+    mkdir -p /var/lib/halubox
+    chmod 0750 /var/lib/halubox
+    if [ -d /run/systemd/system ]; then
+      systemctl daemon-reload >/dev/null 2>&1 || true
+      systemctl enable --now libvirtd.socket >/dev/null 2>&1 || true
+      systemctl enable --now libvirtd.service >/dev/null 2>&1 || true
+      systemctl enable halubox.service >/dev/null 2>&1 || true
+      systemctl restart halubox.service >/dev/null 2>&1 || true
+    fi
+    ;;
+esac
+
+#DEBHELPER#
+exit 0

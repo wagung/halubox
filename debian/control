@@ -1,0 +1,45 @@
+Source: halubox
+Section: admin
+Priority: optional
+Maintainer: PlanetKode <wagungs@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://planetkode.com
+
+Package: halubox
+Architecture: all
+Depends: ${misc:Depends},
+         python3 (>= 3.10),
+         python3-fastapi,
+         python3-uvicorn,
+         python3-pydantic,
+         python3-psutil,
+         python3-multipart,
+         python3-libvirt,
+         python3-websockets,
+         novnc,
+         libvirt-daemon-system,
+         libvirt-clients,
+         qemu-utils
+Recommends: qemu-kvm,
+            qemu-system-x86,
+            qemu-system-arm,
+            ovmf,
+            qemu-efi-aarch64,
+            swtpm,
+            swtpm-tools
+Description: Simple KVM Web-Based Manager
+ HaluBox is a Simple KVM Web-Based Manager for KVM/QEMU hypervisors powered
+ by libvirt.
+ .
+ Features include:
+  * Embedded VNC graphical console (noVNC) and Serial TTY console via native
+    WebSocket proxies without requiring an external websockify daemon
+  * Full VM lifecycle management and creation wizard (Linux, Windows 10/11
+    with UEFI/Secure Boot/TPM 2.0/Hyper-V, and OS X x86/ARM64 QEMU TCG)
+  * CPU topology/mode, memory ballooning/hugepages, storage disks/ISO/pools,
+    and virtual network/bridge management
+  * VM snapshot management (create, revert, delete)
+  * Direct browser ISO upload with real-time progress
+  * JWT authentication and role-based user management (admin/operator/viewer)

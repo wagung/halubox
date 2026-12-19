@@ -1,0 +1,11 @@
+halubox (1.1.0-1~ppa1) noble; urgency=medium
+
+  * Initial Launchpad PPA release of HaluBox (Simple KVM Web-Based Manager).
+  * Full KVM/QEMU management via libvirt (CPU, memory, storage, networking,
+    storage pools, virtual networks, and raw XML editor).
+  * Native WebSocket-to-TCP VNC proxy (noVNC) and Serial TTY web console.
+  * Optimized presets for Linux, Windows 10/11 (UEFI/TPM 2.0/Hyper-V), and
+    OS X x86_64/ARM64 (QEMU TCG without KVM).
+  * JWT authentication, user management, VM snapshots, and browser ISO upload.
+
+ -- HaluBox Maintainers <maintainer@example.com>  Tue, 24 Nov 2026 22:28:00 +0800
